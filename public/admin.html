@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Turtle Nesting Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐢</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <nav>
+                <a href="/" class="nav-link">← Home</a>
+                <h1>Admin Panel</h1>
+                <a href="/display" class="nav-link">Dashboard →</a>
+            </nav>
+        </header>
+        
+        <main>
+            <!-- Tab Navigation -->
+            <div class="tab-container">
+                <button class="tab-btn active" onclick="switchTab('turtle-data')">🐢 Turtle Data</button>
+                <button class="tab-btn" onclick="switchTab('video-management')">🎬 Video Management</button>
+            </div>
+
+            <!-- TURTLE DATA TAB -->
+            <div id="turtle-data-tab" class="tab-content active">
+                <!-- Add/Edit Form Section -->
+                <div class="admin-section">
+                    <div class="section-header">
+                        <h2 id="formTitle">Add New Entry</h2>
+                        <div class="form-actions">
+                            <button type="button" id="cancelEdit" class="btn btn-secondary" style="display: none;">Cancel Edit</button>
+                        </div>
+                    </div>
+                    
+                    <form id="dataForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="species">Species: <span class="required">*</span></label>
+                                <select id="species" required>
+                                    <option value="">Select Species</option>
+                                    <option value="Green Turtle">Green Turtle</option>
+                                    <option value="Hawksbill Turtle">Hawksbill Turtle</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="year">Year: <span class="required">*</span></label>
+                                <input type="number" id="year" min="1990" max="2030" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="nesting">Nesting Count: <span class="required">*</span></label>
+                                <input type="number" id="nesting" min="0" required placeholder="Enter number of nestings">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="eggs">Eggs Count: <span class="required">*</span></label>
+                                <input type="number" id="eggs" min="0" required placeholder="Enter total number of eggs">
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="submitBtn">Add Entry</button>
+                            <button type="reset" class="btn btn-secondary">Clear Form</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Data Table Section -->
+                <div class="admin-section">
+                    <div class="section-header">
+                        <h2>Existing Data</h2>
+                        <div class="table-actions">
+                            <button id="refreshTable" class="btn btn-small">🔄 Refresh</button>
+                            <div class="search-container">
+                                <input type="text" id="searchInput" placeholder="Search data..." class="search-input">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="tableLoading" class="loading-indicator">
+                        <div class="spinner"></div>
+                        <p>Loading data...</p>
+                    </div>
+                    
+                    <div class="table-container" id="tableContainer" style="display: none;">
+                        <table id="dataTable">
+                            <thead>
+                                <tr>
+                                    <th>Species</th>
+                                    <th>Year</th>
+                                    <th>Nesting Count</th>
+                                    <th>Eggs Count</th>
+                                    <th>Last Updated</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dataTableBody"></tbody>
+                        </table>
+                    </div>
+                    
+                    <div id="emptyState" class="empty-state" style="display: none;">
+                        <div class="empty-icon">📋</div>
+                        <h3>No Data Found</h3>
+                        <p>No turtle nesting data matches your search criteria.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIDEO MANAGEMENT TAB -->
+            <div id="video-management-tab" class="tab-content">
+                <!-- Add/Edit Video Form -->
+                <div class="admin-section">
+                    <div class="section-header">
+                        <h2 id="videoFormTitle">Add New Video</h2>
+                        <div class="form-actions">
+                            <button type="button" id="cancelVideoEdit" class="btn btn-secondary" style="display: none;">Cancel Edit</button>
+                        </div>
+                    </div>
+                    
+                   <form id="videoForm" enctype="multipart/form-data">
+    <div class="form-grid">
+        <div class="form-group">
+            <label for="videoTitle">Video Title: <span class="required">*</span></label>
+            <input type="text" id="videoTitle" required placeholder="e.g., Sea Turtle Conservation">
+        </div>
+        
+        <div class="form-group">
+            <label for="displayOrder">Display Order:</label>
+            <input type="number" id="displayOrder" min="0" value="0" placeholder="0 = first">
+        </div>
+        
+        <div class="form-group">
+            <label for="isActive">Status:</label>
+            <select id="isActive">
+                <option value="true">Active</option>
+                <option value="false">Inactive</option>
+            </select>
+        </div>
+    </div>
+    
+    <div class="form-group">
+        <label for="videoCaption">Caption/Description:</label>
+        <textarea id="videoCaption" rows="3" placeholder="Enter video description or caption"></textarea>
+    </div>
+    
+    <div class="form-group">
+        <label>Video File: <span class="required">*</span></label>
+        <div class="file-upload-container">
+            <div class="file-upload-wrapper" id="fileUploadWrapper">
+                <input type="file" id="videoFile" class="file-upload-input" accept="video/*" required>
+                <label for="videoFile" class="file-upload-label">
+                    <div class="upload-icon">🎬</div>
+                    <div class="upload-text">Click to upload or drag and drop</div>
+                    <div class="upload-hint">MP4, AVI, MOV, MKV (Max 100MB)</div>
+                </label>
+            </div>
+            <div id="fileSelected" class="file-selected" style="display: none;">
+                <div class="file-info">
+                    <span>📹</span>
+                    <span class="file-name" id="fileName"></span>
+                    <span class="file-size" id="fileSize"></span>
+                </div>
+                <button type="button" class="remove-file" id="removeFile">Remove</button>
+            </div>
+            <div id="uploadProgress" class="upload-progress" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%;">0%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary" id="videoSubmitBtn">Upload Video</button>
+        <button type="reset" class="btn btn-secondary">Clear Form</button>
+    </div>
+</form>
+                </div>
+                
+                <!-- Video Table Section -->
+                <div class="admin-section">
+                    <div class="section-header">
+                        <h2>Existing Videos</h2>
+                        <div class="table-actions">
+                            <button id="refreshVideoTable" class="btn btn-small">🔄 Refresh</button>
+                        </div>
+                    </div>
+                    
+                    <div id="videoTableLoading" class="loading-indicator">
+                        <div class="spinner"></div>
+                        <p>Loading videos...</p>
+                    </div>
+                    
+                    <div class="table-container" id="videoTableContainer" style="display: none;">
+                        <table id="videoTable">
+                            <thead>
+                                <tr>
+                                    <th>Order</th>
+                                    <th>Title</th>
+                                    <th>Filename</th>
+                                    <th>Caption</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="videoTableBody"></tbody>
+                        </table>
+                    </div>
+                    
+                    <div id="videoEmptyState" class="empty-state" style="display: none;">
+                        <div class="empty-icon">🎬</div>
+                        <h3>No Videos Found</h3>
+                        <p>Add your first video to get started.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Confirm Action</h3>
+                <span class="close" id="closeModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p id="confirmMessage">Are you sure you want to perform this action?</p>
+            </div>
+            <div class="modal-footer">
+                <button id="confirmYes" class="btn btn-danger">Yes, Delete</button>
+                <button id="confirmNo" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="admin.js"></script>
+</body>
+</html>

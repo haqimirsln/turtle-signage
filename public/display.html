@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turtle Nesting Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐢</text></svg>">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="digital-signage">
+    <div class="signage-container">
+        <!-- Header Section -->
+        <header class="signage-header">
+            <div class="header-content">
+                <h1>🐢 Turtle Nesting Dashboard</h1>
+                <div class="last-updated">
+                    Last Updated: <span id="lastUpdated">Loading...</span>
+                </div>
+            </div>
+            
+            <!-- Weather Widget -->
+            <div class="weather-widget" id="weatherWidget">
+                <div class="weather-icon" id="weatherIcon">🌤️</div>
+                <div class="weather-info">
+                    <div class="weather-temp" id="weatherTemp">--°C</div>
+                    <div class="weather-location">Chagar Hutang</div>
+                    <div class="weather-details">
+                        <div class="weather-detail-item">
+                            <span>💧</span>
+                            <span id="weatherHumidity">--%</span>
+                        </div>
+                        <div class="weather-detail-item">
+                            <span>💨</span>
+                            <span id="weatherWind">-- km/h</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main Content Grid -->
+        <main class="signage-main">
+            <!-- Loading indicator -->
+            <div id="loading" class="loading-indicator">
+                <div class="spinner"></div>
+                <p>Loading turtle data...</p>
+            </div>
+            
+            <!-- Main content -->
+            <div id="content" class="signage-content" style="display: none;">
+                <!-- Top Section: 3 Cards Layout -->
+                <div class="three-card-section">
+                    <!-- Left Card: Merged Turtle Data -->
+                    <div class="turtle-data-card">
+                        <h3 class="card-title">Turtle Species Data</h3>
+                        
+                        <!-- Green Turtle Section -->
+                        <div class="turtle-species-section green-section">
+                            <div class="species-header">
+                                <img src="images/grennturtle.png" alt="Green Turtle" class="species-image">
+                                <h4>GREEN TURTLE</h4>
+                            </div>
+                            <div class="species-stats">
+                                <div class="stat-row">
+                                    <span class="stat-label">Nesting:</span>
+                                    <span class="stat-value" id="green-nesting">-</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-label">Eggs:</span>
+                                    <span class="stat-value" id="green-eggs">-</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="divider"></div>
+                        
+                        <!-- Hawksbill Turtle Section -->
+                        <div class="turtle-species-section hawksbill-section">
+                            <div class="species-header">
+                                <img src="images/hawksbill.png" alt="Hawksbill Turtle" class="species-image">
+                                <h4>HAWKSBILL TURTLE</h4>
+                            </div>
+                            <div class="species-stats">
+                                <div class="stat-row">
+                                    <span class="stat-label">Nesting:</span>
+                                    <span class="stat-value" id="hawksbill-nesting">-</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="stat-label">Eggs:</span>
+                                    <span class="stat-value" id="hawksbill-eggs">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Center Card: Overall Statistics -->
+                    <div class="statistics-card">
+                        <h3 class="card-title">Overall Statistics</h3>
+                        <div class="overall-stats">
+                            <div class="large-stat">
+                                <div class="large-stat-number" id="total-years">-</div>
+                                <div class="large-stat-label">Years of Data</div>
+                            </div>
+                            
+                            <div class="large-stat">
+                                <div class="large-stat-number" id="peak-year">-</div>
+                                <div class="large-stat-label">Peak Year</div>
+                            </div>
+                            
+                            <div class="large-stat highlight-stat">
+                                <div class="large-stat-number" id="total-nesting">-</div>
+                                <div class="large-stat-label">Total Nestings</div>
+                                <div class="stat-subtitle" id="since-year">Since 1993</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Card: Video Player -->
+                    <div class="video-card">
+                        <h3 class="card-title">Conservation Videos</h3>
+                        <div class="video-player-container">
+                            <!-- REMOVED 'loop' attribute - videos will now play sequentially -->
+                            <video id="mainVideo" class="signage-video" autoplay muted>
+                                <source src="" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <div class="video-controls">
+                                <div class="video-info">
+                                    <!-- <span id="current-video-index">1</span> / <span id="total-videos">0</span> -->
+                                </div>
+                                <div class="video-title" id="current-video-title">Loading...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bottom Section: Chart -->
+                <div class="bottom-section">
+                    <div class="chart-section">
+                        <h3>Turtle Nesting Trends</h3>
+                        <div class="chart-container">
+                            <canvas id="nestingChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="signage-footer">
+            <p>Marine Conservation Data Management System</p>
+        </footer>
+    </div>
+    
+    <script src="display.js"></script>
+    
+    <!-- Auto-refresh script for digital signage -->
+    <script>
+        // Auto-refresh every 10 minutes for digital signage
+        setInterval(() => {
+            window.location.reload();
+        }, 10 * 60 * 1000);
+        
+        // Update last updated time
+        function updateLastUpdatedTime() {
+            const now = new Date();
+            const timeString = now.toLocaleString('en-US', {
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            document.getElementById('lastUpdated').textContent = timeString;
+        }
+        
+        // Update time when page loads and every minute
+        document.addEventListener('DOMContentLoaded', updateLastUpdatedTime);
+        setInterval(updateLastUpdatedTime, 60000);
+    </script>
+</body>
+</html>

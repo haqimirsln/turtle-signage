@@ -1,0 +1,1374 @@
+/* ==================== RESET & BASE STYLES ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* ==================== DIGITAL SIGNAGE LAYOUT ==================== */
+.digital-signage {
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.signage-container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    max-width: 100%;
+    padding: 0.3rem;
+    gap: 0.3rem;
+}
+
+.signage-header {
+    background: linear-gradient(135deg, #2c3e50, #4a90e2);
+    color: white;
+    padding: 0.5rem 1.2rem;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;
+}
+
+.header-content {
+    flex: 1;
+    text-align: center;
+}
+
+.signage-header h1 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 0.1rem;
+    margin: 0;
+}
+
+.weather-widget {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    padding: 0.5rem 0.8rem;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+   
+
+}
+
+.weather-icon {
+    font-size: 1.8rem;
+    line-height: 1;
+}
+
+.weather-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.05rem;
+    color: white;
+}
+
+.weather-temp {
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1;
+    color: white;
+}
+
+.weather-location {
+    font-size: 0.6rem;
+    opacity: 0.9;
+    font-weight: 500;
+}
+
+.weather-details {
+    font-size: 0.55rem;
+    opacity: 0.8;
+    display: flex;
+    gap: 0.4rem;
+}
+
+.weather-detail-item {
+    display: flex;
+    align-items: center;
+    gap: 0.15rem;
+}
+
+.last-updated {
+    font-size: 0.8rem;
+    opacity: 0.9;
+    font-weight: 500;
+}
+
+.signage-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    gap: 0.3rem;
+}
+
+.signage-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    min-height: 0;
+}
+
+.signage-footer {
+    text-align: center;
+    padding: 0.25rem;
+    color: #666;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+}
+
+/* ==================== TOP SECTION LAYOUT ==================== */
+.top-section {
+    flex-shrink: 0;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 0.4rem;
+    height: 16vh;
+    min-height: 90px;
+    max-height: 120px;
+}
+
+.summary-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+}
+
+.turtle-card {
+    padding: 0.4rem;
+    border-radius: 8px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.turtle-card:hover {
+    transform: translateY(-2px);
+}
+
+.green-turtle {
+    background: linear-gradient(135deg, #27ae60, #2ecc71);
+}
+
+.hawksbill-turtle {
+    background: linear-gradient(135deg, #e67e22, #f39c12);
+}
+
+.turtle-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+}
+
+.turtle-image {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+    transition: transform 0.3s ease;
+}
+
+.turtle-card:hover .turtle-image {
+    transform: scale(1.1);
+}
+
+.turtle-info h2 {
+    font-size: 0.75rem;
+    margin-bottom: 0.08rem;
+    font-weight: 700;
+}
+
+.turtle-info p {
+    font-size: 0.65rem;
+    margin-bottom: 0.05rem;
+    font-weight: 500;
+}
+
+.turtle-info span {
+    font-weight: 700;
+    font-size: 0.7rem;
+}
+
+/* ==================== QUICK STATS ==================== */
+.quick-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.stat-item {
+    background: white;
+    padding: 0.35rem;
+    border-radius: 6px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border-left: 3px solid #3498db;
+}
+
+.stat-number {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 0.05rem;
+}
+
+.stat-label {
+    color: #666;
+    font-size: 0.65rem;
+    font-weight: 500;
+}
+
+/* ==================== THREE CARD SECTION - FIXED HEIGHT ==================== */
+.three-card-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.4rem;
+    flex-shrink: 0;
+    height: auto;
+    min-height: 200px;
+}
+
+/* ==================== LEFT CARD - TURTLE DATA ==================== */
+.turtle-data-card {
+    background: white;
+    border-radius: 8px;
+    padding: 0.5rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+    border-top: 3px solid #3498db;
+    height: auto;
+    min-height: 200px;
+}
+
+.card-title {
+    color: #2c3e50;
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+    text-align: center;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 0.25rem;
+    flex-shrink: 0;
+}
+
+.turtle-species-section {
+    padding: 0.25rem 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: auto;
+    overflow: visible;
+}
+
+.green-section .species-header h4 {
+    color: #27ae60;
+}
+
+.hawksbill-section .species-header h4 {
+    color: #e67e22;
+}
+
+.species-header {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-bottom: 0.25rem;
+    padding: 0.25rem 0.3rem;
+    background: #f8f9fa;
+    border-radius: 4px;
+}
+
+.species-image {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+    flex-shrink: 0;
+}
+
+.species-header h4 {
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.species-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    overflow: hidden;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.3rem 0.4rem;
+    background: #f8f9fa;
+    border-radius: 4px;
+    border-left: 3px solid transparent;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.green-section .stat-row {
+    border-left-color: #27ae60;
+}
+
+.hawksbill-section .stat-row {
+    border-left-color: #e67e22;
+}
+
+.stat-row:hover {
+    background: #e8eef3;
+    transform: translateX(3px);
+}
+
+.stat-row .stat-label {
+    color: #666;
+    font-weight: 600;
+    font-size: 0.75rem;
+}
+
+.stat-row .stat-value {
+    color: #2c3e50;
+    font-weight: 700;
+    font-size: 0.82rem;
+}
+
+.divider {
+    height: 1px;
+    background: linear-gradient(to right, #27ae60, #e67e22);
+    margin: 0.25rem 0;
+    opacity: 0.3;
+    border-radius: 1px;
+    flex-shrink: 0;
+}
+
+/* ==================== CENTER CARD - STATISTICS ==================== */
+.statistics-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 8px;
+    padding: 0.5rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+    border-top: 3px solid rgba(255, 255, 255, 0.5);
+    height: auto;
+    min-height: 200px;
+}
+
+.statistics-card .card-title {
+    color: white;
+    border-bottom-color: rgba(255, 255, 255, 0.4);
+}
+
+.overall-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    flex: 1;
+    justify-content: space-around;
+    overflow: visible;
+}
+
+.large-stat {
+    text-align: center;
+    padding: 0.35rem;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 5px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.large-stat:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.02);
+}
+
+.large-stat-number {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 0.15rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    line-height: 1;
+}
+
+.large-stat-label {
+    font-size: 0.7rem;
+    opacity: 0.95;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.highlight-stat {
+    background: rgba(255, 255, 255, 0.25);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+}
+
+.stat-subtitle {
+    font-size: 0.65rem;
+    margin-top: 0.1rem;
+    opacity: 0.85;
+    font-style: italic;
+}
+
+/* ==================== RIGHT CARD - VIDEO PLAYER ==================== */
+.video-card {
+    background: #1a1a1a;
+    border-radius: 8px;
+    padding: 0.5rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+    border-top: 3px solid #3498db;
+    height: auto;
+    min-height: 200px;
+    position: relative;
+}
+
+.weather-widget {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    background: rgba(26, 26, 26, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 0.5rem 0.8rem;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    border: 1px solid rgba(52, 152, 219, 0.3);
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.weather-icon {
+    font-size: 1.8rem;
+    line-height: 1;
+}
+
+.weather-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.05rem;
+    color: white;
+}
+
+.weather-temp {
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #3498db;
+}
+
+.weather-location {
+    font-size: 0.6rem;
+    opacity: 0.8;
+    font-weight: 500;
+}
+
+.weather-details {
+    font-size: 0.55rem;
+    opacity: 0.7;
+    display: flex;
+    gap: 0.4rem;
+}
+
+.weather-detail-item {
+    display: flex;
+    align-items: center;
+    gap: 0.15rem;
+}
+
+.video-card .card-title {
+    color: white;
+    border-bottom-color: #3498db;
+}
+
+.video-player-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #000;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5);
+    min-height: 150px;
+    max-height: 100%;
+}
+
+.signage-video {
+    width: 100%;
+    flex: 1;
+    object-fit: cover;
+    min-height: 120px;
+}
+
+.video-controls {
+    background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.9));
+    padding: 0.4rem 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.4rem;
+    flex-shrink: 0;
+}
+
+.video-info {
+    color: #3498db;
+    font-weight: 700;
+    font-size: 0.7rem;
+    white-space: nowrap;
+}
+
+.video-title {
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-align: center;
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ==================== BOTTOM SECTION - CHART ==================== */
+.bottom-section {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    min-height: 250px;
+    margin-top: 0.4rem;
+}
+
+.chart-section {
+    background: white;
+    padding: 0.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.chart-section h3 {
+    color: #2c3e50;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.chart-container {
+    flex: 1;
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* ==================== LOADING STATES ==================== */
+.loading-indicator {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 1rem;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #3498db;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* ==================== STANDARD STYLES FOR NON-SIGNAGE ==================== */
+.container:not(.signage-container) {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+body:not(.digital-signage) header {
+    background: linear-gradient(135deg, #2c3e50, #4a90e2);
+    color: white;
+    padding: 2rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+body:not(.digital-signage) header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+body:not(.digital-signage) header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+    font-weight: 500;
+}
+
+.nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ==================== NAVIGATION CARDS ==================== */
+.navigation-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.nav-card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border-top: 4px solid #3498db;
+}
+
+.nav-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+.nav-card:nth-child(2) {
+    border-top-color: #e67e22;
+}
+
+.card-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+.nav-card h2 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.nav-card p {
+    color: #666;
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+}
+
+/* ==================== ADMIN SECTIONS ==================== */
+.admin-section {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.admin-section h2 {
+    color: #2c3e50;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.table-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.search-container {
+    position: relative;
+}
+
+.search-input {
+    padding: 0.5rem 1rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    width: 200px;
+}
+
+/* ==================== FORM STYLES ==================== */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.required {
+    color: #e74c3c;
+}
+
+.form-group input,
+.form-group select {
+    padding: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* ==================== BUTTON STYLES ==================== */
+.btn {
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    font-weight: 500;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    background-color: #3498db;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #2980b9;
+}
+
+.btn-secondary {
+    background-color: #95a5a6;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: #7f8c8d;
+}
+
+.btn-danger {
+    background-color: #e74c3c;
+    color: white;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+.btn-danger:hover {
+    background-color: #c0392b;
+}
+
+.btn-edit {
+    background-color: #f39c12;
+    color: white;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    margin-right: 0.5rem;
+}
+
+.btn-edit:hover {
+    background-color: #e67e22;
+}
+
+.btn-small {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+/* ==================== TABLE STYLES ==================== */
+.table-container {
+    overflow-x: auto;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    color: #2c3e50;
+    position: sticky;
+    top: 0;
+}
+
+tr:hover {
+    background-color: #f8f9fa;
+}
+
+td:last-child {
+    white-space: nowrap;
+}
+
+/* ==================== INFO SECTION ==================== */
+.info-section {
+    margin-top: 2rem;
+}
+
+.info-section h3 {
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 1.8rem;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.info-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.info-card h4 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.info-card p {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+/* ==================== ADMIN STATS ==================== */
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.admin-stat {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 5px;
+    border-left: 3px solid #3498db;
+}
+
+.admin-stat .stat-label {
+    color: #666;
+    font-weight: 500;
+}
+
+.admin-stat .stat-value {
+    color: #2c3e50;
+    font-weight: 700;
+}
+
+/* ==================== MODAL STYLES ==================== */
+.modal {
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 15% auto;
+    padding: 0;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.modal-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 {
+    margin: 0;
+    color: #2c3e50;
+}
+
+.close {
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: #000;
+}
+
+.modal-body {
+    padding: 1.5rem;
+}
+
+.modal-footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+
+/* ==================== FOOTER STYLES ==================== */
+footer:not(.signage-footer) {
+    text-align: center;
+    margin-top: 2rem;
+    padding: 2rem 1rem;
+    color: #7f8c8d;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+footer:not(.signage-footer) p {
+    margin-bottom: 0.5rem;
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+@media (max-width: 1400px) {
+    .three-card-section {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+        height: auto;
+        min-height: auto;
+        max-height: none;
+    }
+
+    .large-stat-number {
+        font-size: 1.8rem;
+    }
+
+    .species-image {
+        width: 35px;
+        height: 35px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .top-section {
+        grid-template-columns: 1fr;
+    }
+
+    .quick-stats {
+        flex-direction: row;
+        justify-content: space-around;
+    }
+}
+
+@media (max-width: 768px) {
+    .digital-signage .signage-header h1 {
+        font-size: 1.4rem;
+    }
+
+    .summary-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .weather-widget {
+        position: static;
+        margin-bottom: 0.5rem;
+        width: 100%;
+    }
+
+    .turtle-card {
+        padding: 0.8rem;
+    }
+
+    .turtle-icon {
+        width: 80px;
+        height: 80px;
+    }
+
+    .turtle-image {
+        width: 75px;
+        height: 75px;
+    }
+
+    .turtle-info h2 {
+        font-size: 0.85rem;
+    }
+
+    .turtle-info p {
+        font-size: 0.7rem;
+    }
+
+    .quick-stats {
+        flex-direction: column;
+    }
+
+    .stat-number {
+        font-size: 1.2rem;
+    }
+
+    .chart-section h3 {
+        font-size: 0.95rem;
+    }
+
+    .signage-header h1 {
+        font-size: 1.3rem;
+    }
+
+    .card-title {
+        font-size: 0.85rem;
+    }
+
+    .species-image {
+        width: 25px;
+        height: 25px;
+    }
+
+    .large-stat-number {
+        font-size: 1.2rem;
+    }
+
+    .stat-row .stat-label,
+    .stat-row .stat-value {
+        font-size: 0.7rem;
+    }
+
+    .video-controls {
+        flex-direction: column;
+        gap: 0.25rem;
+        text-align: center;
+    }
+
+    .video-title {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .signage-container {
+        padding: 0.2rem;
+    }
+
+    .signage-header {
+        padding: 0.5rem 1rem;
+    }
+
+    .signage-header h1 {
+        font-size: 1.2rem;
+    }
+
+    .turtle-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 0.6rem;
+    }
+
+    .turtle-icon {
+        width: 70px;
+        height: 70px;
+    }
+
+    .turtle-image {
+        width: 65px;
+        height: 65px;
+    }
+
+    .three-card-section {
+        gap: 0.3rem;
+    }
+
+    .turtle-data-card,
+    .statistics-card,
+    .video-card {
+        padding: 0.4rem;
+    }
+
+    .species-image {
+        width: 22px;
+        height: 22px;
+    }
+
+    .large-stat-number {
+        font-size: 1.1rem;
+    }
+}
+
+/* ==================== FILE UPLOAD STYLES ==================== */
+.file-upload-container {
+    position: relative;
+    width: 100%;
+}
+
+.file-upload-wrapper {
+    border: 2px dashed #3498db;
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: center;
+    background: #f8f9fa;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.file-upload-wrapper:hover {
+    background: #e8f4f8;
+    border-color: #2980b9;
+}
+
+.file-upload-wrapper.dragover {
+    background: #d4edda;
+    border-color: #27ae60;
+}
+
+.file-upload-input {
+    display: none;
+}
+
+.file-upload-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+}
+
+.upload-icon {
+    font-size: 3rem;
+    color: #3498db;
+}
+
+.upload-text {
+    color: #2c3e50;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.upload-hint {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.file-selected {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: white;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.file-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.file-name {
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.file-size {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.remove-file {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.3s;
+}
+
+.remove-file:hover {
+    background: #c0392b;
+}
+
+.upload-progress {
+    margin-top: 1rem;
+    width: 100%;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 20px;
+    background: #f0f0f0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3498db, #2ecc71);
+    transition: width 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.video-preview {
+    margin-top: 1rem;
+    max-width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.video-preview video {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+}
+
+/* ==================== UTILITY CLASSES ==================== */
+.text-center {
+    text-align: center;
+}
+
+.mb-1 {
+    margin-bottom: 0.5rem;
+}
+
+.mb-2 {
+    margin-bottom: 1rem;
+}
+
+.mb-3 {
+    margin-bottom: 1.5rem;
+}
+
+.mt-1 {
+    margin-top: 0.5rem;
+}
+
+.mt-2 {
+    margin-top: 1rem;
+}
+
+.mt-3 {
+    margin-top: 1.5rem;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.visible {
+    display: block !important;
+}
